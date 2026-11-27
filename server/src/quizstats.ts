@@ -91,7 +91,7 @@ function barChartCorrect(stats: SessionStats): string {
   const rows = stats.questions
     .map((x) => {
       const pct = stats.players.length ? Math.round((x.correctCount / stats.players.length) * 100) : 0;
-      const color = pct >= 66 ? '#2e7d32' : pct >= 33 ? '#ef6c00' : '#c62828';
+      const color = pct >= 66 ? '#51cf66' : pct >= 33 ? '#ffb300' : '#ff5c5c';
       return `<div class="bar-row" title="Q${x.index + 1} — ${pct}% de bonnes réponses (${x.correctCount}/${stats.players.length})">
         <div class="bar-num">Q${x.index + 1}</div>
         <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
@@ -119,7 +119,7 @@ function lineChartScores(stats: SessionStats): string {
   const grid = [0, 0.25, 0.5, 0.75, 1]
     .map((f) => {
       const yy = P.t + ih - ih * f;
-      return `<line x1="${P.l}" y1="${yy}" x2="${W - P.r}" y2="${yy}" stroke="#e5e5e5"/><text x="${P.l - 8}" y="${yy + 4}" text-anchor="end" class="axis">${Math.round(f * maxY)}</text>`;
+      return `<line x1="${P.l}" y1="${yy}" x2="${W - P.r}" y2="${yy}" stroke="rgba(255,255,255,.15)"/><text x="${P.l - 8}" y="${yy + 4}" text-anchor="end" class="axis">${Math.round(f * maxY)}</text>`;
     })
     .join('');
   const labels = n <= 12 ? new Array(n).fill(0).map((_, i) => `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" class="axis">${i + 1}</text>`).join('') : '';
@@ -184,37 +184,39 @@ export function buildSessionReportHtml(stats: SessionStats, listUrl = '/quiz-sta
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rapport — ${esc(stats.title)}</title>
 <style>
-:root{--bg:#f4f5fa;--card:#fff;--ink:#23263b;--muted:#8b90a7;--accent:#46178f;--border:#e6e8f0}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+:root{--panel:rgba(0,0,0,.34);--ink:#fff;--muted:#d8cbf0;--accent:#ffd23f;--border:rgba(255,255,255,.14)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Fredoka','Nunito',system-ui,'Segoe UI',Roboto,sans-serif;color:var(--ink);
+background:radial-gradient(1000px 600px at 50% -10%,rgba(124,58,237,.35) 0%,transparent 60%),url('/bg.svg') center/cover no-repeat fixed,linear-gradient(180deg,#2b1160 0%,#1a0a40 100%);background-color:#1a0a40;-webkit-font-smoothing:antialiased}
 .wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
-header{background:var(--accent);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:20px}
-header h1{margin:0 0 4px;font-size:24px}header .meta{opacity:.85;font-size:14px}
+header{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:26px 28px;margin-bottom:20px}
+header h1{margin:0 0 4px;font-size:24px;font-weight:600}header .meta{color:var(--muted);font-size:14px}
 header a{color:#fff;opacity:.85;font-size:14px}
-.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:2px 10px;font-size:12px;margin-left:8px}
+.badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:2px 10px;font-size:12px;margin-left:8px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
-.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
-.kpi-v{font-size:22px;font-weight:700}.kpi-l{font-size:12px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:16px}
-h3{margin:0 0 6px}.sub{margin:0 0 14px;color:var(--muted);font-size:13px}
+.kpi{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.kpi-v{font-size:22px;font-weight:700;color:var(--accent)}.kpi-l{font-size:12px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+h3{margin:0 0 6px;font-weight:600}.sub{margin:0 0 14px;color:var(--muted);font-size:13px}
 .bars{display:flex;flex-direction:column;gap:3px}
 .bar-row{display:flex;align-items:center;gap:8px;font-size:12px}
 .bar-num{width:34px;color:var(--muted);text-align:right}
-.bar-track{flex:1;background:#eceef5;border-radius:4px;height:12px}
+.bar-track{flex:1;background:rgba(255,255,255,.14);border-radius:4px;height:12px}
 .bar-fill{height:12px;border-radius:4px}
 .bar-val{width:44px;text-align:right;color:var(--muted)}
-.chart{width:100%;height:auto;background:#fff}
+.chart{width:100%;height:auto}
 .axis{font-size:11px;fill:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:13px}
 .lg{display:inline-flex;align-items:center;gap:6px}.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:8px;border-bottom:1px solid var(--border)}
 .tbl td{padding:8px;border-bottom:1px solid var(--border)}.tbl .num{text-align:right}
-.rank{font-size:16px}.ok{color:#2e7d32;font-weight:600}.ko{color:#c62828}
-.qcard{border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.rank{font-size:16px}.ok{color:#8ce99a;font-weight:600}.ko{color:#ff8a80}
+.qcard{border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:8px;background:rgba(0,0,0,.18)}
 .qcard summary{cursor:pointer;font-weight:600}.qcard .mini{font-weight:400;color:var(--muted);font-size:12px;margin-left:8px}
 .dist{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}
 .sq{width:12px;height:12px;border-radius:3px;flex:none}.dt{width:30%;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.db{flex:1;background:#eceef5;border-radius:4px;height:10px}.db i{display:block;height:10px;border-radius:4px;background:var(--accent)}
+.db{flex:1;background:rgba(255,255,255,.14);border-radius:4px;height:10px}.db i{display:block;height:10px;border-radius:4px;background:var(--accent)}
 .dc{width:30px;text-align:right;color:var(--muted)}
 .back{display:inline-block;margin-bottom:14px;color:var(--accent);font-size:14px}
 footer{color:var(--muted);font-size:12px;text-align:center;margin-top:26px}
@@ -250,11 +252,13 @@ export function buildStatsIndexHtml(list: StatsMeta[], token: string): string {
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Statistiques des quiz</title>
 <style>
-:root{--card:#fff;--ink:#23263b;--muted:#8b90a7;--accent:#46178f;--border:#e6e8f0}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#f4f5fa;color:var(--ink)}
+:root{--panel:rgba(0,0,0,.34);--ink:#fff;--muted:#d8cbf0;--accent:#ffd23f;--border:rgba(255,255,255,.14)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Fredoka','Nunito',system-ui,'Segoe UI',Roboto,sans-serif;color:var(--ink);
+background:radial-gradient(1000px 600px at 50% -10%,rgba(124,58,237,.35) 0%,transparent 60%),url('/bg.svg') center/cover no-repeat fixed,linear-gradient(180deg,#2b1160 0%,#1a0a40 100%);background-color:#1a0a40;-webkit-font-smoothing:antialiased}
 .wrap{max-width:920px;margin:0 auto;padding:36px 20px}
-h1{font-size:26px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 20px}
-.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:14px}
+h1{font-size:26px;margin:0 0 4px;font-weight:600}.sub{color:var(--muted);margin:0 0 20px}
+.tbl{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:14px}
 .tbl th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:10px 14px;border-bottom:1px solid var(--border)}
 .tbl td{padding:10px 14px;border-bottom:1px solid var(--border)}.tbl .num{text-align:right}
 .tbl a{color:var(--accent);font-weight:600}
@@ -272,10 +276,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
 export function buildStatsAuthPage(): string {
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Identification requise</title>
-<style>:root{--accent:#46178f}*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#f4f5fa;color:#23263b;display:grid;min-height:100vh;place-items:center}
-.card{background:#fff;border:1px solid #e6e8f0;border-radius:14px;padding:28px 32px;max-width:420px;text-align:center}
-h1{font-size:22px;margin:0 0 8px}p{color:#8b90a7;margin:0 0 18px}a{color:var(--accent);font-weight:600}</style>
+<style>:root{--accent:#ffd23f;--muted:#d8cbf0;--border:rgba(255,255,255,.16)}*{box-sizing:border-box}
+body{margin:0;font-family:'Fredoka','Nunito',system-ui,'Segoe UI',Roboto,sans-serif;color:#fff;display:grid;min-height:100vh;place-items:center;
+background:radial-gradient(1000px 600px at 50% -10%,rgba(124,58,237,.35) 0%,transparent 60%),url('/bg.svg') center/cover no-repeat fixed,linear-gradient(180deg,#2b1160 0%,#1a0a40 100%);background-color:#1a0a40}
+.card{background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:14px;padding:28px 32px;max-width:420px;text-align:center}
+h1{font-size:22px;margin:0 0 8px}p{color:var(--muted);margin:0 0 18px}a{color:var(--accent);font-weight:600}</style>
 </head><body><div class="card">
 <h1>🔐 Identification requise</h1>
 <p>Les statistiques sont réservées à l'organisateur de la session (compte LDAP du cours).<br>
