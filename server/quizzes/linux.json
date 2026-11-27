@@ -1,0 +1,607 @@
+{
+  "id": "linux",
+  "title": "Linux & la ligne de commande",
+  "theme": "quiz",
+  "questions": [
+    {
+      "question": "Quelle commande affiche le dossier où vous êtes ?",
+      "options": [
+        "pwd",
+        "ls",
+        "cd",
+        "man"
+      ],
+      "correct": 0,
+      "timeMs": 20000,
+      "explain": "pwd = print working directory, ex. /home/ubuntu."
+    },
+    {
+      "question": "Quel caractère désigne la racine du système de fichiers ?",
+      "options": [
+        "~",
+        ".",
+        "/",
+        ".."
+      ],
+      "correct": 2,
+      "timeMs": 15000,
+      "explain": "/ est la racine, ~ est votre dossier personnel, . est le dossier courant, .. le parent."
+    },
+    {
+      "question": "Que fait ls -l ?",
+      "options": [
+        "Supprime les fichiers du dossier",
+        "Affiche le format long : permissions, propriétaire, taille, date",
+        "Affiche uniquement les fichiers cachés",
+        "Trie les fichiers par taille"
+      ],
+      "correct": 1,
+      "timeMs": 20000,
+      "explain": "Le format long montre permissions, propriétaire, groupe, taille, date et nom."
+    },
+    {
+      "question": "Quelle commande relance la dernière commande avec les droits administrateur ?",
+      "options": [
+        "sudo !",
+        "sudo last",
+        "sudo redo",
+        "sudo !!"
+      ],
+      "correct": 3,
+      "timeMs": 15000,
+      "explain": "!! est remplacé par la dernière commande : sudo !! re-exécute la même commande en admin."
+    },
+    {
+      "question": "Quel raccourci permet de rechercher dans l'historique de commandes ?",
+      "options": [
+        "Ctrl + R",
+        "Ctrl + H",
+        "Alt + R",
+        "Ctrl + F"
+      ],
+      "correct": 0,
+      "timeMs": 15000,
+      "explain": "Ctrl + R puis quelques lettres : bash montre la commande la plus récente qui contient le texte."
+    },
+    {
+      "question": "Quel raccourci arrête un programme en cours d'exécution ?",
+      "options": [
+        "Ctrl + D",
+        "Ctrl + Z",
+        "Ctrl + C",
+        "Ctrl + S"
+      ],
+      "correct": 2,
+      "timeMs": 15000,
+      "explain": "Ctrl + C envoie SIGINT : le programme s'arrête. Ctrl + D = fin de saisie, Ctrl + Z = suspend."
+    },
+    {
+      "question": "En vim, que fait la commande :wq ?",
+      "options": [
+        "Quitte sans enregistrer",
+        "Enregistre le fichier puis quitte",
+        "Enregistre sans quitter",
+        "Passe en mode insertion"
+      ],
+      "correct": 1,
+      "timeMs": 15000,
+      "explain": ":w = write (enregistrer), :q = quit ; :q! quitte sans enregistrer."
+    },
+    {
+      "question": "Quelle commande copie un fichier ?",
+      "options": [
+        "mv",
+        "rm",
+        "touch",
+        "cp"
+      ],
+      "correct": 3,
+      "timeMs": 15000,
+      "explain": "cp copie (cp -R pour un dossier), mv déplace/renomme, touch crée, rm supprime."
+    },
+    {
+      "question": "Quelle commande affiche les 10 dernières lignes d'un fichier ?",
+      "options": [
+        "tail",
+        "head",
+        "cat",
+        "less"
+      ],
+      "correct": 0,
+      "timeMs": 15000,
+      "explain": "tail -f permet de suivre le fichier en direct ; head affiche les 10 premières lignes."
+    },
+    {
+      "question": "Que fait grep \"mot\" fichier ?",
+      "options": [
+        "Remplace « mot » par le nom du fichier",
+        "Compte le nombre d'octets du fichier",
+        "Affiche les lignes du fichier contenant « mot »",
+        "Supprime les lignes contenant « mot »"
+      ],
+      "correct": 2,
+      "timeMs": 20000,
+      "explain": "grep garde uniquement les lignes qui contiennent le mot recherché."
+    },
+    {
+      "question": "En bash, à quoi correspond le motif * ?",
+      "options": [
+        "Exactement un caractère",
+        "N'importe quels caractères, en nombre quelconque (même aucun)",
+        "Un chiffre uniquement",
+        "Le caractère espace"
+      ],
+      "correct": 1,
+      "timeMs": 15000,
+      "explain": "* matche n'importe quoi y compris rien : *.txt = tous les noms finissant par .txt ; ? = exactement un caractère."
+    },
+    {
+      "question": "Que signifie chmod 640 fichier ?",
+      "options": [
+        "rwx r-x r--",
+        "r-- rw- ---",
+        "rw- rw- r--",
+        "rw- r-- --- (le propriétaire lit et écrit, le groupe lit, les autres rien)"
+      ],
+      "correct": 3,
+      "timeMs": 20000,
+      "explain": "Octal : r=4, w=2, x=1. 640 = rw- (6) r-- (4) --- (0)."
+    },
+    {
+      "question": "Quelle commande ouvre un shell sur une machine distante ?",
+      "options": [
+        "ssh utilisateur@machine",
+        "sftp utilisateur@machine",
+        "ssh machine --shell",
+        "telnet utilisateur@machine"
+      ],
+      "correct": 0,
+      "timeMs": 15000,
+      "explain": "ssh user@host ouvre un shell distant ; ssh user@host commande exécute une commande."
+    },
+    {
+      "question": "Quelle commande édite les tâches planifiées de l'utilisateur ?",
+      "options": [
+        "cron -e",
+        "schedule -e",
+        "crontab -e",
+        "task -e"
+      ],
+      "correct": 2,
+      "timeMs": 20000,
+      "explain": "crontab -e ouvre l'éditeur ; crontab -l liste les lignes planifiées."
+    },
+    {
+      "question": "Quel programme lit vos commandes, les exécute et affiche le résultat ?",
+      "options": [
+        "L'éditeur de texte",
+        "Le shell (bash)",
+        "Le navigateur web",
+        "Le gestionnaire de fichiers"
+      ],
+      "correct": 1,
+      "timeMs": 20000,
+      "explain": "Le shell boucle en permanence : lire une commande, l'exécuter, afficher le résultat, attendre la suivante (REPL)."
+    },
+    {
+      "question": "Sur la ligne « ls -l /etc », quelle est la partie « argument » ?",
+      "options": [
+        "ls",
+        "-l",
+        "l",
+        "/etc"
+      ],
+      "correct": 3,
+      "timeMs": 15000,
+      "explain": "La commande est ls, le flag -l, et /etc est l'argument (ce sur quoi la commande travaille)."
+    },
+    {
+      "question": "Lequel de ces chemins est ABSOLU (utilisable depuis n'importe où) ?",
+      "options": [
+        "/usr/share",
+        "usr/share",
+        "../share",
+        "share"
+      ],
+      "correct": 0,
+      "timeMs": 15000,
+      "explain": "Un chemin absolu commence par / : il ne dépend pas du dossier courant, comme une adresse postale."
+    },
+    {
+      "question": "Quelle touche complète automatiquement un nom de fichier ou de dossier ?",
+      "options": [
+        "Entrée",
+        "Échap",
+        "Tab",
+        "Espace"
+      ],
+      "correct": 2,
+      "timeMs": 15000,
+      "explain": "Tab complète le nom ; si plusieurs noms correspondent, un second Tab les liste."
+    },
+    {
+      "question": "Une ligne « */2 * * * * cmd » dans une crontab exécute la commande…",
+      "options": [
+        "Toutes les 2 heures",
+        "Toutes les 2 minutes",
+        "2 fois par jour",
+        "Tous les 2 jours"
+      ],
+      "correct": 1,
+      "timeMs": 20000,
+      "explain": "Les 5 champs sont minute, heure, jour du mois, mois, jour de la semaine : */2 = toutes les 2 minutes."
+    },
+    {
+      "question": "Que fait « kill -9 <pid> » ?",
+      "options": [
+        "Demande poliment au programme de s'arrêter (SIGTERM)",
+        "Met le programme en pause",
+        "Redémarre le programme",
+        "Envoie SIGKILL : arrêt immédiat, le programme ne peut pas refuser"
+      ],
+      "correct": 3,
+      "timeMs": 20000,
+      "explain": "SIGKILL (signal 9) force l'arrêt sans nettoyage ; le programme ne peut pas l'intercepter."
+    },
+    {
+      "question": "Dans nano, que fait Ctrl + O ?",
+      "options": [
+        "Enregistre le fichier (WriteOut)",
+        "Quitte nano",
+        "Coupe la ligne",
+        "Affiche l'aide"
+      ],
+      "correct": 0,
+      "timeMs": 15000,
+      "explain": "^O = WriteOut (enregistrer). ^X = quitter, ^K = couper la ligne."
+    },
+    {
+      "question": "Dans vim, quelle touche permet de passer en mode insertion ?",
+      "options": [
+        "Esc",
+        "h",
+        "i",
+        "x"
+      ],
+      "correct": 2,
+      "timeMs": 15000,
+      "explain": "i passe en mode insertion (-- INSERT --) ; Esc revient au mode commande."
+    },
+    {
+      "question": "Dans vim, que fait la commande « :q! » ?",
+      "options": [
+        "Enregistre puis quitte",
+        "Quitte sans enregistrer",
+        "Enregistre sans quitter",
+        "Passe en mode insertion"
+      ],
+      "correct": 1,
+      "timeMs": 15000,
+      "explain": ":q! quit ! = quitter en jetant les modifications ; :wq enregistre puis quitte."
+    },
+    {
+      "question": "Quelle commande affiche les PREMIÈRES lignes d'un fichier ?",
+      "options": [
+        "tail",
+        "cat",
+        "man",
+        "head"
+      ],
+      "correct": 3,
+      "timeMs": 15000,
+      "explain": "head affiche les 10 premières lignes (head -n 5 pour 5 lignes) ; tail affiche les dernières."
+    },
+    {
+      "question": "Que fait « tail -f fichier.log » ?",
+      "options": [
+        "Affiche le fichier en continu (nouveau contenu au fil de l'eau)",
+        "Affiche les 10 premières lignes",
+        "Supprime le fichier",
+        "Ouvre un éditeur"
+      ],
+      "correct": 0,
+      "timeMs": 15000,
+      "explain": "-f (follow) reste actif et affiche les lignes ajoutées ; on arrête avec Ctrl + C."
+    },
+    {
+      "question": "Que fait « mkdir -p a/b/c » ?",
+      "options": [
+        "Échoue car a n'existe pas",
+        "Crée uniquement c",
+        "Crée a, b et c même si les parents n'existent pas",
+        "Liste les dossiers"
+      ],
+      "correct": 2,
+      "timeMs": 15000,
+      "explain": "-p crée les dossiers parents manquants ; sans -p, mkdir a/b/c échoue."
+    },
+    {
+      "question": "Dans « tar -zcf archive.tar.gz … », que fait l'option -z ?",
+      "options": [
+        "Extrait l'archive",
+        "Compresse l'archive avec gzip",
+        "Liste le contenu de l'archive",
+        "Vérifie l'archive"
+      ],
+      "correct": 1,
+      "timeMs": 20000,
+      "explain": "c = créer, z = gzip, f = nom du fichier. Sans -z, l'archive n'est pas compressée."
+    },
+    {
+      "question": "Que correspond au motif « ? » dans un nom de fichier ?",
+      "options": [
+        "N'importe quel nombre de caractères",
+        "Un chiffre uniquement",
+        "Aucun caractère",
+        "Exactement UN caractère"
+      ],
+      "correct": 3,
+      "timeMs": 15000,
+      "explain": "? = un caractère exactement : file?.txt trouve file1.txt mais pas file10.txt. * = n'importe quoi, même rien."
+    },
+    {
+      "question": "Que fait le pipe « | » entre deux commandes ?",
+      "options": [
+        "Connecte la sortie de l'une à l'entrée de l'autre",
+        "Enregistre la sortie dans un fichier",
+        "Exécute les deux commandes en même temps",
+        "Supprime la sortie"
+      ],
+      "correct": 0,
+      "timeMs": 15000,
+      "explain": "ls -l | grep profile : la sortie de ls devient l'entrée de grep, sans fichier temporaire."
+    },
+    {
+      "question": "Quelle commande cherche un motif dans TOUT l'arborescence d'un dossier ?",
+      "options": [
+        "ls",
+        "echo",
+        "find",
+        "cp"
+      ],
+      "correct": 2,
+      "timeMs": 20000,
+      "explain": "find parcourt récursivement : find project -name \"*.log\". Un joker comme ls project/*.txt ne voit qu'un niveau."
+    },
+    {
+      "question": "À quoi sert /dev/null ?",
+      "options": [
+        "À stocker les fichiers système",
+        "À jeter une sortie sans l'afficher ni la stocker",
+        "À afficher les erreurs",
+        "C'est un dossier de la corbeille"
+      ],
+      "correct": 1,
+      "timeMs": 15000,
+      "explain": "Tout ce qui est écrit dans /dev/null est jeté : cmd 2> /dev/null masque les erreurs."
+    },
+    {
+      "question": "Que fait « sudo commande » ?",
+      "options": [
+        "Ouvre un shell root pour toute la session",
+        "Change le mot de passe",
+        "Supprime le fichier de la commande",
+        "Exécute UNE commande comme le superutilisateur root"
+      ],
+      "correct": 3,
+      "timeMs": 15000,
+      "explain": "sudo exécute une seule commande en root ; sudo su ouvre un shell root (risqué, à quitter vite)."
+    },
+    {
+      "question": "Que contient le fichier /etc/passwd ?",
+      "options": [
+        "La liste des comptes utilisateurs",
+        "Les mots de passe hachés",
+        "L'historique des commandes",
+        "La liste des groupes"
+      ],
+      "correct": 0,
+      "timeMs": 15000,
+      "explain": "Une ligne par compte : nom, ID, dossier personnel, shell. Les mots de passe sont dans /etc/shadow."
+    },
+    {
+      "question": "Que fait « sudo usermod -aG sudo brian » ?",
+      "options": [
+        "Remplace TOUS les groupes de brian par sudo",
+        "Supprime le compte de brian",
+        "Ajoute brian au groupe sudo en gardant ses autres groupes",
+        "Renomme brian"
+      ],
+      "correct": 2,
+      "timeMs": 20000,
+      "explain": "-a = append ; sans -a, usermod -G remplace tous les groupes (erreur classique)."
+    },
+    {
+      "question": "Que liste « ps aux » ?",
+      "options": [
+        "Seulement vos processus",
+        "Tous les processus de tous les utilisateurs",
+        "Les fichiers du dossier",
+        "Les utilisateurs connectés"
+      ],
+      "correct": 1,
+      "timeMs": 15000,
+      "explain": "ps liste vos processus ; ps aux liste tout, il se combine bien avec grep."
+    },
+    {
+      "question": "Que fait le « & » à la fin d'une commande ?",
+      "options": [
+        "La lance au premier plan",
+        "L'arrête",
+        "Change de répertoire",
+        "La lance en arrière-plan"
+      ],
+      "correct": 3,
+      "timeMs": 15000,
+      "explain": "sleep 10 & rend le prompt immédiatement ; le travail apparaît dans jobs."
+    },
+    {
+      "question": "Que fait Ctrl + Z sur un programme au premier plan ?",
+      "options": [
+        "Le suspend",
+        "L'arrête définitivement",
+        "L'envoie en arrière-plan",
+        "Efface l'écran"
+      ],
+      "correct": 0,
+      "timeMs": 15000,
+      "explain": "Ctrl + Z suspend ; jobs le liste, bg 1 le reprend en arrière-plan, fg 1 au premier plan."
+    },
+    {
+      "question": "Que contient « $? » juste après une commande ?",
+      "options": [
+        "Le PID du processus",
+        "Le temps écoulé",
+        "Le code de sortie de la dernière commande",
+        "La sortie de la commande"
+      ],
+      "correct": 2,
+      "timeMs": 15000,
+      "explain": "0 = succès, tout autre valeur = échec ; $? change après chaque commande."
+    },
+    {
+      "question": "Quel code de sortie signifie « commande introuvable » ?",
+      "options": [
+        "0",
+        "127",
+        "1",
+        "255"
+      ],
+      "correct": 1,
+      "timeMs": 15000,
+      "explain": "127 = command not found ; 130 = arrêtée par Ctrl + C ; 0 = succès."
+    },
+    {
+      "question": "Que fait « a && b » ?",
+      "options": [
+        "b s'exécute toujours",
+        "b s'exécute seulement si a a échoué",
+        "a et b s'exécutent en parallèle",
+        "b s'exécute seulement si a a réussi"
+      ],
+      "correct": 3,
+      "timeMs": 15000,
+      "explain": "&& = and : la chaîne s'arrête à la première erreur. || exécute b si a échoue ; ; exécute toujours."
+    },
+    {
+      "question": "Quelle clé ne doit JAMAIS quitter votre machine ?",
+      "options": [
+        "id_ed25519 (la clé privée)",
+        "id_ed25519.pub (la clé publique)",
+        "Les deux",
+        "Aucune"
+      ],
+      "correct": 0,
+      "timeMs": 15000,
+      "explain": "La clé privée est le seul secret qui prouve votre identité ; la .pub se donne à tout le monde."
+    },
+    {
+      "question": "Où installe-t-on la clé publique pour se connecter sans mot de passe ?",
+      "options": [
+        "~/.ssh/id_ed25519",
+        "/etc/passwd",
+        "~/.ssh/authorized_keys",
+        "~/.bashrc"
+      ],
+      "correct": 2,
+      "timeMs": 20000,
+      "explain": "Le serveur vérifie la clé privée contre authorized_keys (droits 700 sur ~/.ssh, 600 sur le fichier)."
+    },
+    {
+      "question": "Dans sftp, quelle commande TÉLÉVERSE (upload) un fichier vers le serveur ?",
+      "options": [
+        "get",
+        "put",
+        "upload",
+        "send"
+      ],
+      "correct": 1,
+      "timeMs": 15000,
+      "explain": "put envoie, get télécharge ; lpwd/lls/lcd concernent la machine locale."
+    },
+    {
+      "question": "Que fait « curl URL » ?",
+      "options": [
+        "Sauvegarde le fichier sur le disque",
+        "Installe un paquet",
+        "Ouvre un navigateur",
+        "Imprime la réponse HTTP sur la sortie standard"
+      ],
+      "correct": 3,
+      "timeMs": 15000,
+      "explain": "curl affiche la réponse (comme cat) : on peut la filtrer ; wget, lui, sauvegarde sur disque."
+    },
+    {
+      "question": "Pourquoi « curl … | bash » est-il risqué ?",
+      "options": [
+        "On exécute du code depuis Internet sans l'avoir lu",
+        "C'est trop lent",
+        "Bash refuse souvent",
+        "Ça ne l'est pas"
+      ],
+      "correct": 0,
+      "timeMs": 20000,
+      "explain": "Préférable : curl -o script.sh URL, lire avec less script.sh, puis l'exécuter si on comprend et fait confiance."
+    },
+    {
+      "question": "Quelle commande rafraîchit le catalogue des paquets avant une installation ?",
+      "options": [
+        "sudo apt install",
+        "sudo apt upgrade",
+        "sudo apt update",
+        "sudo apt autoremove"
+      ],
+      "correct": 2,
+      "timeMs": 15000,
+      "explain": "apt update rafraîchit la liste des paquets disponibles ; apt install installe, apt upgrade met à jour."
+    },
+    {
+      "question": "Que fait la première ligne « #!/bin/bash » d'un script ?",
+      "options": [
+        "C'est un simple commentaire",
+        "Indique le programme qui doit lire le script",
+        "Exécute le script",
+        "Compresse le script"
+      ],
+      "correct": 1,
+      "timeMs": 15000,
+      "explain": "Le shebang doit être ligne 1 avec un chemin absolu ; il permet d'exécuter ./script.sh."
+    },
+    {
+      "question": "Dans un script, que contient la variable $1 ?",
+      "options": [
+        "Le nom du script",
+        "Le nombre d'arguments",
+        "Le code de sortie",
+        "Le premier argument passé au script"
+      ],
+      "correct": 3,
+      "timeMs": 15000,
+      "explain": "$1, $2… sont les arguments ; $0 est le nom du script."
+    },
+    {
+      "question": "Que fait « read -p \"Votre nom : \" NOM » ?",
+      "options": [
+        "Affiche la question et stocke la saisie dans NOM",
+        "Affiche la valeur de NOM",
+        "Supprime NOM",
+        "Attend 1 seconde"
+      ],
+      "correct": 0,
+      "timeMs": 15000,
+      "explain": "read lit une ligne de l'utilisateur ; -p affiche une invite avant la saisie."
+    },
+    {
+      "question": "Dans un script, comment exécuter un script dans votre shell COURANT (cd et variables y restent) ?",
+      "options": [
+        "bash script.sh",
+        "./script.sh",
+        "source script.sh",
+        "node script.sh"
+      ],
+      "correct": 2,
+      "timeMs": 20000,
+      "explain": "source (ou .) exécute dans le shell courant, c'est ce que fait ~/.bashrc ; bash et ./ lancent un nouveau shell."
+    }
+  ]
+}

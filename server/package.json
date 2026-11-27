@@ -1,0 +1,15 @@
+{
+  "name": "@jeux/server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "esbuild src/index.ts --bundle --platform=node --format=esm --external:express --external:socket.io --external:ldapts --outfile=dist/server.js && node dist/server.js",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --external:express --external:socket.io --external:ldapts --outfile=dist/server.js --minify"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ldapts": "^7.3.0",
+    "socket.io": "^4.8.1"
+  }
+}
