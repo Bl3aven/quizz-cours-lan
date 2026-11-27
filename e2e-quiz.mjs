@@ -163,7 +163,7 @@ if (!e1.quit || !e2.quit) throw new Error('ended sans drapeau quit');
 if (!e1.report || e2.report) throw new Error('ended(quit) : lien de rapport réservé au créateur');
 console.log('QUIT OK (host + joueur reçoivent ended, avec quit + rapport)');
 // l'hôte a été libéré : il peut recréer une partie immédiatement
-h2.emit('quiz_create', { quizId: 'linux' });
+h2.emit('quiz_create', { quizId: 'linux', auth: AUTH });
 const lobby3 = await nextH2();
 if (lobby3.t !== 'lobby') throw new Error('l\'hôte devrait pouvoir recréer après quit');
 console.log('RECREATE OK');
