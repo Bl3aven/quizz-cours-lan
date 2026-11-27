@@ -375,6 +375,7 @@ export class QuizHub {
         p.streak = 0;
         sp.series.push(p.score);
       }
+      if (sp) sp.score = p.score;
     }
     if (st) {
       st.questions.push({

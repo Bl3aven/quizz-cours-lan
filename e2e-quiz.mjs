@@ -232,6 +232,7 @@ if (!alice || alice.correct !== 50 || alice.wrong !== 0) throw new Error('stats 
 if (!bob || bob.correct !== 0 || bob.wrong !== 50) throw new Error('stats Bob incorrectes');
 if (alice.bestStreak !== 50) throw new Error('stats: meilleure série Alice attendue 50');
 if (alice.series.length !== 50) throw new Error('stats: série Alice incomplète');
+if (alice.score <= 0 || alice.score !== alice.series[49]) throw new Error('stats: score archivé Alice incorrect');
 if (quit.players[0]?.name !== 'Chloé') throw new Error('stats quit: Chloé attendue');
 if (!fs.existsSync(path.join(STATS_DIR, complete.id + '.html'))) throw new Error('rapport HTML manquant pour la session complète');
 // API : sans jeton -> 401 ; avec le jeton du créateur -> liste ; autre organisateur -> session invisible
